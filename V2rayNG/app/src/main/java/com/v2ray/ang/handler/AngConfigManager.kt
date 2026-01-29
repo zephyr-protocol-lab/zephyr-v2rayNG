@@ -17,6 +17,7 @@ import com.v2ray.ang.fmt.ShadowsocksFmt
 import com.v2ray.ang.fmt.SocksFmt
 import com.v2ray.ang.fmt.TrojanFmt
 import com.v2ray.ang.fmt.VlessFmt
+import com.v2ray.ang.fmt.ZephyrFmt
 import com.v2ray.ang.fmt.VmessFmt
 import com.v2ray.ang.fmt.WireguardFmt
 import com.v2ray.ang.util.HttpUtil
@@ -142,6 +143,7 @@ object AngConfigManager {
                 EConfigType.TROJAN -> TrojanFmt.toUri(config)
                 EConfigType.WIREGUARD -> WireguardFmt.toUri(config)
                 EConfigType.HYSTERIA2 -> Hysteria2Fmt.toUri(config)
+                EConfigType.ZEPHYR -> ZephyrFmt.toUri(config)
                 EConfigType.POLICYGROUP -> ""
                 else -> {}
             }
@@ -348,6 +350,8 @@ object AngConfigManager {
                 WireguardFmt.parse(str)
             } else if (str.startsWith(EConfigType.HYSTERIA2.protocolScheme) || str.startsWith(HY2)) {
                 Hysteria2Fmt.parse(str)
+            } else if (str.startsWith(EConfigType.ZEPHYR.protocolScheme)) {
+                ZephyrFmt.parse(str)
             } else {
                 null
             }

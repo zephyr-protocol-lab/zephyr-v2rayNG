@@ -151,7 +151,7 @@ class ServerActivity : BaseActivity() {
             EConfigType.CUSTOM -> null
             EConfigType.SHADOWSOCKS -> R.layout.activity_server_shadowsocks
             EConfigType.SOCKS, EConfigType.HTTP -> R.layout.activity_server_socks
-            EConfigType.VLESS -> R.layout.activity_server_vless
+            EConfigType.VLESS, EConfigType.ZEPHYR -> R.layout.activity_server_vless
             EConfigType.TROJAN -> R.layout.activity_server_trojan
             EConfigType.WIREGUARD -> R.layout.activity_server_wireguard
             EConfigType.HYSTERIA2 -> R.layout.activity_server_hysteria2
@@ -346,7 +346,7 @@ class ServerActivity : BaseActivity() {
 
         if (config.configType == EConfigType.SOCKS || config.configType == EConfigType.HTTP) {
             et_security?.text = Utils.getEditable(config.username.orEmpty())
-        } else if (config.configType == EConfigType.VLESS) {
+        } else if (config.configType == EConfigType.VLESS || config.configType == EConfigType.ZEPHYR) {
             et_security?.text = Utils.getEditable(config.method.orEmpty())
             val flow = Utils.arrayFind(flows, config.flow.orEmpty())
             if (flow >= 0) {
@@ -512,7 +512,7 @@ class ServerActivity : BaseActivity() {
 
         if (config.configType == EConfigType.VMESS) {
             config.method = securitys[sp_security?.selectedItemPosition ?: 0]
-        } else if (config.configType == EConfigType.VLESS) {
+        } else if (config.configType == EConfigType.VLESS || config.configType == EConfigType.ZEPHYR) {
             config.method = et_security?.text.toString().trim()
             config.flow = flows[sp_flow?.selectedItemPosition ?: 0]
         } else if (config.configType == EConfigType.SHADOWSOCKS) {

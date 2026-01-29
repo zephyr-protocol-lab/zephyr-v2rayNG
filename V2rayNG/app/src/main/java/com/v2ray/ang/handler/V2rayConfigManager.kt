@@ -23,6 +23,7 @@ import com.v2ray.ang.fmt.ShadowsocksFmt
 import com.v2ray.ang.fmt.SocksFmt
 import com.v2ray.ang.fmt.TrojanFmt
 import com.v2ray.ang.fmt.VlessFmt
+import com.v2ray.ang.fmt.ZephyrFmt
 import com.v2ray.ang.fmt.VmessFmt
 import com.v2ray.ang.fmt.WireguardFmt
 import com.v2ray.ang.util.HttpUtil
@@ -1069,6 +1070,7 @@ object V2rayConfigManager {
             EConfigType.SHADOWSOCKS -> ShadowsocksFmt.toOutbound(profileItem)
             EConfigType.SOCKS -> SocksFmt.toOutbound(profileItem)
             EConfigType.VLESS -> VlessFmt.toOutbound(profileItem)
+            EConfigType.ZEPHYR -> ZephyrFmt.toOutbound(profileItem)
             EConfigType.TROJAN -> TrojanFmt.toOutbound(profileItem)
             EConfigType.WIREGUARD -> WireguardFmt.toOutbound(profileItem)
             EConfigType.HYSTERIA2 -> Hysteria2Fmt.toOutbound(profileItem)
@@ -1089,7 +1091,8 @@ object V2rayConfigManager {
     fun createInitOutbound(configType: EConfigType): OutboundBean? {
         return when (configType) {
             EConfigType.VMESS,
-            EConfigType.VLESS ->
+            EConfigType.VLESS,
+            EConfigType.ZEPHYR ->
                 return OutboundBean(
                     protocol = configType.name.lowercase(),
                     settings = OutSettingsBean(
